@@ -1,13 +1,13 @@
 """Retrieval and tree navigation services"""
 
 from typing import List, Tuple, Optional
-from pageindex_ai.models.core_models import ReasoningTree, TreeNode
-from pageindex_ai.services.llm.client import LLMClient
-from pageindex_ai.services.llm.prompts import (
+from TreeMapRag.models.core_models import ReasoningTree, TreeNode
+from TreeMapRag.services.llm.client import LLMClient
+from TreeMapRag.services.llm.prompts import (
     TREE_NAVIGATOR_SYSTEM_PROMPT,
     get_tree_navigator_prompt,
 )
-from pageindex_ai.core.exceptions import RetrievalException
+from TreeMapRag.core.exceptions import RetrievalException
 
 
 class TreeNavigator:

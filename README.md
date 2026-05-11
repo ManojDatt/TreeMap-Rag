@@ -1,5 +1,5 @@
 
-# TreeMap-RAG - Reasoning Tree RAG System
+# TreeMapRag - Reasoning Tree RAG System
 
 A custom AI-powered document intelligence platform that replaces traditional vector-based RAG (Retrieval-Augmented Generation) with an intelligent **Reasoning Tree Architecture** for superior document understanding and retrieval.
 
@@ -131,7 +131,7 @@ pip install -r requirements.txt
 cat > .env << EOF
 OPENAI_API_KEY=your_openai_api_key_here
 OPENAI_MODEL=gpt-4-turbo-preview
-DATABASE_URL=postgresql://user:password@localhost:5432/pageindex_ai
+DATABASE_URL=postgresql://user:password@localhost:5432/TreeMapRag
 DEBUG=True
 EOF
 ```
@@ -141,7 +141,7 @@ EOF
 ---
 ```bash
 # Create database
-createdb pageindex_ai
+createdb TreeMapRag
 
 # Run migrations (when ready)
 alembic upgrade head
@@ -151,7 +151,7 @@ alembic upgrade head
 5. **Run the application**
 ---
 ```bash
-python -m uvicorn pageindex_ai.main:app --reload --host 0.0.0.0 --port 8000
+python -m uvicorn TreeMapRag.main:app --reload --host 0.0.0.0 --port 8000
 ```
 ---
 
@@ -332,7 +332,7 @@ MAX_UPLOAD_SIZE_MB=100
 SUPPORTED_FORMATS=pdf,docx,txt,html
 
 # Database
-DATABASE_URL=postgresql://user:pass@localhost/pageindex_ai
+DATABASE_URL=postgresql://user:pass@localhost/TreeMapRag
 
 # Tree Generation
 MIN_TREE_DEPTH=1
@@ -405,7 +405,7 @@ audit_logs (
 
 ---
 ```
-pageindex_ai/
+TreeMapRag/
 ├── api/routes/          # API endpoints
 │   ├── documents.py     # Upload & process
 │   ├── query.py         # Question answering
@@ -428,7 +428,7 @@ pageindex_ai/
 
 ## 🎉 What Makes This Different
 
-| Feature | Traditional RAG | TreeMap-RAG |
+| Feature | Traditional RAG | TreeMapRag |
 |---------|-----------------|-------------|
 | Retrieval | Vector similarity | Tree navigation |
 | Context | Fragment-based | Hierarchical |

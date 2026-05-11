@@ -3,17 +3,17 @@
 import time
 from uuid import uuid4
 from fastapi import APIRouter, HTTPException, status
-from pageindex_ai.schemas.query_schema import (
+from TreeMapRag.schemas.query_schema import (
     QueryRequestSchema,
     QueryResponseSchema,
     RetrievalNodeSchema,
     AuditTrailSchema,
 )
-from pageindex_ai.models.storage import tree_store, query_result_store
-from pageindex_ai.services.retrieval import TreeNavigator, ContextBuilder
-from pageindex_ai.services.answer_generation import AnswerGenerator, CitationGenerator
-from pageindex_ai.services.audit import AuditLogger
-from pageindex_ai.utils.helpers import count_tokens_estimate
+from TreeMapRag.models.storage import tree_store, query_result_store
+from TreeMapRag.services.retrieval import TreeNavigator, ContextBuilder
+from TreeMapRag.services.answer_generation import AnswerGenerator, CitationGenerator
+from TreeMapRag.services.audit import AuditLogger
+from TreeMapRag.utils.helpers import count_tokens_estimate
 
 router = APIRouter(prefix="/query", tags=["query"])
 

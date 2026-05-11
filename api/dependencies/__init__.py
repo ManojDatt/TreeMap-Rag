@@ -1,7 +1,7 @@
 """API middleware and dependencies"""
 
 from fastapi import Depends, HTTPException, status
-from pageindex_ai.models.storage import document_store
+from TreeMapRag.models.storage import document_store
 
 
 async def get_document(document_id: str):

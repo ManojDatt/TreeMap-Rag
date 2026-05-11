@@ -2,8 +2,8 @@
 
 import os
 from typing import Optional, Dict, Any
-from pageindex_ai.config.settings import settings
-from pageindex_ai.core.exceptions import LLMException
+from TreeMapRag.config.settings import settings
+from TreeMapRag.core.exceptions import LLMException
 
 
 class LLMClient:

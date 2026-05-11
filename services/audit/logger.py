@@ -3,7 +3,7 @@
 import time
 from datetime import datetime
 from typing import Dict, Any, List, Optional
-from pageindex_ai.models.core_models import TreeNode
+from TreeMapRag.models.core_models import TreeNode
 
 
 class AuditLogger:

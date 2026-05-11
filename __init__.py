@@ -1,5 +1,5 @@
 """
-TreeMap-RAG - Custom Reasoning Tree RAG System
+TreeMapRag - Custom Reasoning Tree RAG System
 """
 
 __version__ = "1.0.0"

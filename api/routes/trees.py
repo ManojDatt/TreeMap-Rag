@@ -1,8 +1,8 @@
 """Tree routes"""
 
 from fastapi import APIRouter, HTTPException, status
-from pageindex_ai.schemas.tree_schema import TreeResponseSchema, TreeNodeSchema, TreeMetadataSchema
-from pageindex_ai.models.storage import tree_store
+from TreeMapRag.schemas.tree_schema import TreeResponseSchema, TreeNodeSchema, TreeMetadataSchema
+from TreeMapRag.models.storage import tree_store
 
 router = APIRouter(prefix="/trees", tags=["trees"])
 

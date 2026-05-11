@@ -1,13 +1,13 @@
 """Answer generation service"""
 
 from typing import List, Optional, Tuple
-from pageindex_ai.models.core_models import TreeNode
-from pageindex_ai.services.llm.client import LLMClient
-from pageindex_ai.services.llm.prompts import (
+from TreeMapRag.models.core_models import TreeNode
+from TreeMapRag.services.llm.client import LLMClient
+from TreeMapRag.services.llm.prompts import (
     ANSWER_GENERATION_SYSTEM_PROMPT,
     get_answer_generation_prompt,
 )
-from pageindex_ai.core.exceptions import PageIndexException
+from TreeMapRag.core.exceptions import TreeMapRagException
 
 
 class AnswerGenerator:
@@ -42,7 +42,7 @@ class AnswerGenerator:
             return answer, citations, tokens_used
 
         except Exception as e:
-            raise PageIndexException(f"Answer generation failed: {str(e)}")
+            raise TreeMapRagException(f"Answer generation failed: {str(e)}")
 
     def _generate_citations(self, nodes: List[TreeNode]) -> List[str]:
         """Generate citations for retrieved nodes"""

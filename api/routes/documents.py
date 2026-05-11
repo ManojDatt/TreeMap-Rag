@@ -3,13 +3,13 @@
 import os
 from uuid import uuid4
 from fastapi import APIRouter, UploadFile, File, HTTPException, status
-from pageindex_ai.schemas.document_schema import DocumentResponseSchema
-from pageindex_ai.models.core_models import Document
-from pageindex_ai.models.storage import document_store, tree_store
-from pageindex_ai.services.document_processor import DocumentParser
-from pageindex_ai.services.reasoning_tree import TreeBuilder
-from pageindex_ai.config.settings import settings
-from pageindex_ai.utils.helpers import ensure_directories_exist
+from TreeMapRag.schemas.document_schema import DocumentResponseSchema
+from TreeMapRag.models.core_models import Document
+from TreeMapRag.models.storage import document_store, tree_store
+from TreeMapRag.services.document_processor import DocumentParser
+from TreeMapRag.services.reasoning_tree import TreeBuilder
+from TreeMapRag.config.settings import settings
+from TreeMapRag.utils.helpers import ensure_directories_exist
 import shutil
 
 router = APIRouter(prefix="/documents", tags=["documents"])

@@ -1,12 +1,12 @@
 from .exceptions import (
-    PageIndexException,
+    TreeMapRagException,
     DocumentProcessingException,
     TreeGenerationException,
     RetrievalException,
 )
 
 __all__ = [
-    "PageIndexException",
+    "TreeMapRagException",
     "DocumentProcessingException",
     "TreeGenerationException",
     "RetrievalException",

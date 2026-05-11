@@ -2,10 +2,10 @@
 
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
-from pageindex_ai.config.settings import settings
-from pageindex_ai.utils.helpers import ensure_directories_exist
-from pageindex_ai.api.routes import documents, query, health
-from pageindex_ai.api.routes.trees import router as trees_router
+from TreeMapRag.config.settings import settings
+from TreeMapRag.utils.helpers import ensure_directories_exist
+from TreeMapRag.api.routes import documents, query, health
+from TreeMapRag.api.routes.trees import router as trees_router
 
 # Ensure storage directories exist
 ensure_directories_exist()
@@ -14,7 +14,7 @@ ensure_directories_exist()
 app = FastAPI(
     title=settings.API_TITLE,
     version=settings.API_VERSION,
-    description="Custom PageIndex-like Reasoning Tree RAG System for intelligent document analysis",
+    description="Custom TreeMapRag-like Reasoning Tree RAG System for intelligent document analysis",
 )
 
 # Add CORS middleware

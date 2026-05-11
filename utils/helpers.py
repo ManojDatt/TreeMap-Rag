@@ -1,4 +1,4 @@
-"""Utility functions for TreeMap-RAG"""
+"""Utility functions for TreeMapRag"""
 
 import os
 import json

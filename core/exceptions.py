@@ -1,26 +1,26 @@
-"""Custom exceptions for TreeMap-RAG"""
+"""Custom exceptions for TreeMapRag"""
 
 
-class PageIndexException(Exception):
-    """Base exception for PageIndex"""
+class TreeMapRagException(Exception):
+    """Base exception for TreeMapRag"""
     pass
 
 
-class DocumentProcessingException(PageIndexException):
+class DocumentProcessingException(TreeMapRagException):
     """Exception during document processing"""
     pass
 
 
-class TreeGenerationException(PageIndexException):
+class TreeGenerationException(TreeMapRagException):
     """Exception during tree generation"""
     pass
 
 
-class RetrievalException(PageIndexException):
+class RetrievalException(TreeMapRagException):
     """Exception during retrieval"""
     pass
 
 
-class LLMException(PageIndexException):
+class LLMException(TreeMapRagException):
     """Exception from LLM services"""
     pass

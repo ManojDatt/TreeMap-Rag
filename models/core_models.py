@@ -1,4 +1,4 @@
-"""Data models for TreeMap-RAG"""
+"""Data models for TreeMapRag"""
 
 from typing import List, Optional, Dict, Any
 from datetime import datetime

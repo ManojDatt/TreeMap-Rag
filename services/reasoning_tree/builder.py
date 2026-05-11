@@ -2,18 +2,18 @@
 
 import json
 from typing import List, Optional, Tuple
-from pageindex_ai.models.core_models import TreeNode, ReasoningTree
-from pageindex_ai.services.llm.client import LLMClient
-from pageindex_ai.services.llm.prompts import (
+from TreeMapRag.models.core_models import TreeNode, ReasoningTree
+from TreeMapRag.services.llm.client import LLMClient
+from TreeMapRag.services.llm.prompts import (
     TREE_BUILDER_SYSTEM_PROMPT,
     get_tree_builder_prompt,
 )
-from pageindex_ai.utils.helpers import (
+from TreeMapRag.utils.helpers import (
     extract_keywords,
     clean_text,
     split_into_sections,
 )
-from pageindex_ai.core.exceptions import TreeGenerationException
+from TreeMapRag.core.exceptions import TreeGenerationException
 
 
 class TreeBuilder:

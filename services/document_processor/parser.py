@@ -4,8 +4,8 @@ import os
 import tempfile
 from pathlib import Path
 from typing import List, Optional, Tuple
-from pageindex_ai.core.exceptions import DocumentProcessingException
-from pageindex_ai.utils.helpers import clean_text, split_into_sections
+from TreeMapRag.core.exceptions import DocumentProcessingException
+from TreeMapRag.utils.helpers import clean_text, split_into_sections
 
 
 class DocumentParser:
