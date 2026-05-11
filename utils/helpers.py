@@ -1,4 +1,4 @@
-"""Utility functions for PageIndex AI"""
+"""Utility functions for TreeMap-RAG"""
 
 import os
 import json

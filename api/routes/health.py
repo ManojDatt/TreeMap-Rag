@@ -11,7 +11,7 @@ async def health_check():
     """Health check endpoint"""
     return {
         "status": "healthy",
-        "service": "PageIndex AI - Reasoning Tree RAG",
+        "service": "TreeMap-RAG - Reasoning Tree RAG",
         "version": "1.0.0",
     }
 
@@ -20,7 +20,7 @@ async def health_check():
 async def root():
     """Root endpoint"""
     return {
-        "message": "PageIndex AI - Custom Reasoning Tree RAG System",
+        "message": "TreeMap-RAG - Custom Reasoning Tree RAG System",
         "version": "1.0.0",
         "docs": "/docs",
     }

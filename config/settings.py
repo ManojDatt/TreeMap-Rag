@@ -6,7 +6,7 @@ class Settings(BaseSettings):
     """Application settings"""
 
     # API Settings
-    API_TITLE: str = "PageIndex AI - Reasoning Tree RAG"
+    API_TITLE: str = "TreeMap-RAG - Reasoning Tree RAG"
     API_VERSION: str = "1.0.0"
     DEBUG: bool = True
 

@@ -1,8 +1,7 @@
-# PageIndex AI - Reasoning Tree RAG System
+
+# TreeMap-RAG - Reasoning Tree RAG System
 
 A custom AI-powered document intelligence platform that replaces traditional vector-based RAG (Retrieval-Augmented Generation) with an intelligent **Reasoning Tree Architecture** for superior document understanding and retrieval.
-
----
 
 ## 🎯 What We've Built
 
@@ -14,8 +13,6 @@ A **production-ready document analysis system** that:
 - **💡 Generates Answers** - Produces accurate answers with full citations and audit trails
 - **📊 Provides Explainability** - Shows exact reasoning path and document sections used
 - **🔐 Full Audit Trail** - Logs all operations with token counts and response times
-
----
 
 ## ✨ Key Features
 
@@ -57,10 +54,9 @@ A **production-ready document analysis system** that:
 - Stores documents, reasoning trees, queries, and audit logs
 - Supports historical analysis and compliance audits
 
----
-
 ## 🏗️ Architecture
 
+---
 ```
 ┌─────────────────┐
 │  User/Client    │
@@ -103,7 +99,6 @@ A **production-ready document analysis system** that:
     │ • AuditLogs                │
     └────────────────────────────┘
 ```
-
 ---
 
 ## 🚀 Getting Started
@@ -116,17 +111,22 @@ A **production-ready document analysis system** that:
 ### Installation
 
 1. **Create and activate virtual environment**
+---
 ```bash
 python -m venv .venv
 source .venv/bin/activate  # On Windows: .venv\Scripts\activate
 ```
+---
 
 2. **Install dependencies**
+---
 ```bash
 pip install -r requirements.txt
 ```
+---
 
 3. **Set up environment variables**
+---
 ```bash
 cat > .env << EOF
 OPENAI_API_KEY=your_openai_api_key_here
@@ -135,8 +135,10 @@ DATABASE_URL=postgresql://user:password@localhost:5432/pageindex_ai
 DEBUG=True
 EOF
 ```
+---
 
 4. **Set up PostgreSQL Database**
+---
 ```bash
 # Create database
 createdb pageindex_ai
@@ -144,31 +146,37 @@ createdb pageindex_ai
 # Run migrations (when ready)
 alembic upgrade head
 ```
+---
 
 5. **Run the application**
+---
 ```bash
 python -m uvicorn pageindex_ai.main:app --reload --host 0.0.0.0 --port 8000
 ```
+---
 
 The API will be available at `http://localhost:8000`
 API Documentation: `http://localhost:8000/docs`
 
----
-
 ## 📚 API Endpoints with Examples
 
 ### Health Check
+---
 ```bash
 GET /health
 ```
+---
 
 ### Document Upload
+---
 ```bash
 curl -X POST "http://localhost:8000/documents/upload" \
   -F "file=@contract.pdf"
 ```
+---
 
 **Response:**
+---
 ```json
 {
   "document_id": "doc_a1b2c3d4e5f6",
@@ -177,13 +185,17 @@ curl -X POST "http://localhost:8000/documents/upload" \
   "status": "uploaded"
 }
 ```
+---
 
 ### Process Document (Generate Reasoning Tree)
+---
 ```bash
 curl -X POST "http://localhost:8000/documents/process/doc_a1b2c3d4e5f6"
 ```
+---
 
 **Response:**
+---
 ```json
 {
   "document_id": "doc_a1b2c3d4e5f6",
@@ -193,8 +205,10 @@ curl -X POST "http://localhost:8000/documents/process/doc_a1b2c3d4e5f6"
   "page_count": 12
 }
 ```
+---
 
 ### Ask Question with Citations
+---
 ```bash
 curl -X POST "http://localhost:8000/query/ask" \
   -H "Content-Type: application/json" \
@@ -205,8 +219,10 @@ curl -X POST "http://localhost:8000/query/ask" \
     "include_audit_trail": true
   }'
 ```
+---
 
 **Response:**
+---
 ```json
 {
   "query_id": "query_xyz789",
@@ -235,17 +251,19 @@ curl -X POST "http://localhost:8000/query/ask" \
   }
 }
 ```
+---
 
 ### Get Reasoning Tree
+---
 ```bash
 curl "http://localhost:8000/trees/doc_a1b2c3d4e5f6"
 ```
-
 ---
 
 ## 💼 Use Cases & Examples
 
 ### 1. **Legal Document Analysis**
+---
 ```bash
 Questions to ask:
 - "What are the termination conditions?"
@@ -253,8 +271,10 @@ Questions to ask:
 - "What are the payment terms?"
 - "What is the liability cap?"
 ```
+---
 
 ### 2. **Financial Report Analysis**
+---
 ```bash
 Questions to ask:
 - "What is the total revenue for Q3?"
@@ -262,35 +282,41 @@ Questions to ask:
 - "What are the main risk factors?"
 - "How much was spent on R&D?"
 ```
+---
 
 ### 3. **Technical Documentation**
+---
 ```bash
 Questions to ask:
 - "How do I set up the API authentication?"
 - "What are the rate limits?"
 - "What error codes can be returned?"
 ```
+---
 
 ### 4. **Policy Documents**
+---
 ```bash
 Questions to ask:
 - "What is the vacation policy?"
 - "How is performance evaluated?"
 - "What benefits are included?"
 ```
+---
 
 ### 5. **Research Papers**
+---
 ```bash
 Questions to ask:
 - "What is the main finding?"
 - "What methodology was used?"
 - "What are the limitations?"
 ```
-
 ---
 
 ## 🔧 Configuration (.env)
 
+---
 ```bash
 # API Settings
 DEBUG=True
@@ -317,11 +343,11 @@ MIN_SECTION_SIZE=100
 DEFAULT_CONTEXT_SIZE=5
 RELEVANCE_THRESHOLD=0.5
 ```
-
 ---
 
 ## 📊 Database Schema
 
+---
 ```sql
 documents (
   id, document_id, file_name, file_path, 
@@ -343,7 +369,6 @@ audit_logs (
   timestamp, metadata
 )
 ```
-
 ---
 
 ## 🎓 How It Works
@@ -355,8 +380,6 @@ audit_logs (
 5. **Generate Answer** → LLM produces answer with citations
 6. **Log Audit Trail** → Record reasoning and token usage
 
----
-
 ## 🔐 Security Features
 
 - OpenAI API key in environment variables
@@ -365,8 +388,6 @@ audit_logs (
 - Complete audit logs for compliance
 - Session management support
 
----
-
 ## 📈 Performance
 
 - **Tree Depth**: Deeper = more accurate but slower
@@ -374,18 +395,15 @@ audit_logs (
 - **Caching**: Results stored in PostgreSQL
 - **Batch Processing**: Handle multiple documents
 
----
-
 ## 🐛 Troubleshooting
 
 **"Document not found"** → Check document_id is correct
 **"Tree not generated"** → Run `/documents/process/{id}` first
 **"OpenAI API error"** → Verify OPENAI_API_KEY in .env
 
----
-
 ## 📦 Project Structure
 
+---
 ```
 pageindex_ai/
 ├── api/routes/          # API endpoints
@@ -406,12 +424,11 @@ pageindex_ai/
 ├── utils/               # Helper functions
 └── main.py              # FastAPI app
 ```
-
 ---
 
 ## 🎉 What Makes This Different
 
-| Feature | Traditional RAG | PageIndex AI |
+| Feature | Traditional RAG | TreeMap-RAG |
 |---------|-----------------|-------------|
 | Retrieval | Vector similarity | Tree navigation |
 | Context | Fragment-based | Hierarchical |
@@ -419,7 +436,5 @@ pageindex_ai/
 | Long Documents | ❌ Poor | ✅ Excellent |
 | Structure Awareness | ❌ No | ✅ Yes |
 | Compliance Ready | ⚠️ Partial | ✅ Full |
-
----
 
 Built with ❤️ using FastAPI, PostgreSQL, and OpenAI GPT-4

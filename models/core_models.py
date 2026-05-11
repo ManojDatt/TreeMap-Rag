@@ -1,4 +1,4 @@
-"""Data models for PageIndex AI"""
+"""Data models for TreeMap-RAG"""
 
 from typing import List, Optional, Dict, Any
 from datetime import datetime

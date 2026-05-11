@@ -1,4 +1,4 @@
-"""Custom exceptions for PageIndex AI"""
+"""Custom exceptions for TreeMap-RAG"""
 
 
 class PageIndexException(Exception):
